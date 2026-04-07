@@ -27,7 +27,7 @@ def validate_contact_payload(data: dict):
     if not phone or len(phone) < 8 or len(phone) > 30:
         errors["phone"] = "Telefone inválido."
 
-    if not message or len(message) < 10 or len(message) > 3000:
-        errors["message"] = "Mensagem deve ter entre 10 e 3000 caracteres."
+    if not message or len(message) > 3000:
+        errors["message"] = "Mensagem não deve ultrapassar 3000 caractéres."
 
     return errors
